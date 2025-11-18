@@ -5,9 +5,10 @@
  * @format
  */
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import type {PropsWithChildren} from 'react';
 import {
+  Alert,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -24,6 +25,8 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
+
+import Razorpay from 'react-native-customui';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -61,6 +64,14 @@ function App(): React.JSX.Element {
   const backgroundStyle = {
     backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
   };
+
+  useEffect(()=>{
+    Razorpay.getAppsWhichSupportUPI((data: any)=>{
+        Alert.alert("UPI Apps", JSON.stringify(data));
+    }).catch((error: any)=>{
+        Alert.alert("UPI Apps: Error", JSON.stringify(error));
+    })
+  })
 
   return (
     <SafeAreaView style={backgroundStyle}>
